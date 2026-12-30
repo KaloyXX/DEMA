@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: robot-bybit-demo
+    runtime: python
+    region: frankfurt
+    plan: starter        # payant : le plan gratuit s'endort et arrete le robot
+    numInstances: 1      # une seule instance, sinon ordres en double
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: BYBIT_BOT_API_KEY
+        sync: false
+      - key: BYBIT_BOT_API_SECRET
+        sync: false
+      - key: BYBIT_ENV
+        value: demo
+      - key: BOT_AUTO_START
+        value: "true"
+      - key: EPICS
+        value: GOLD,BTCUSD,ETHUSD
+      - key: DEMA_RISK_PCT
+        value: "0.1"
+      - key: DAILY_LOSS_PCT
+        value: "3"
+      - key: TRAIL_ATR
+        value: "1.5"
+      - key: HOST
+        value: 0.0.0.0
+      - key: DASHBOARD_PASSWORD
+        sync: false
